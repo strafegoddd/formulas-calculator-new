@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Formula Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Formula Calculator</h2>
+
+    <label>Formula (example: a + b * c)</label>
+    <input type="text" id="formula" placeholder="a + b * c">
+
+    <label>a</label>
+    <input type="number" id="a" value="0">
+
+    <label>b</label>
+    <input type="number" id="b" value="0">
+
+    <label>c</label>
+    <input type="number" id="c" value="0">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate() {
+    let formula = document.getElementById('formula').value;
+
+    let a = parseFloat(document.getElementById('a').value);
+    let b = parseFloat(document.getElementById('b').value);
+    let c = parseFloat(document.getElementById('c').value);
+
+    try {
+        let expression = formula
+            .replaceAll('a', a)
+            .replaceAll('b', b)
+            .replaceAll('c', c);
+
+        let result = eval(expression);
+
+        document.getElementById('result').innerText = "Result: " + result;
+    } catch (e) {
+        document.getElementById('result').innerText = "Error in formula";
+    }
+}
+</script>
+
+</body>
+</html>
