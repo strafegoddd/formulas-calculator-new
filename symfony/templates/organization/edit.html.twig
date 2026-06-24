@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Organization{% endblock %}
+
+{% block body %}
+
+<h1>Edit Organization</h1>
+
+<div class="card p-4">
+
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+        {{ form_row(form.name) }}
+
+        <button class="btn btn-primary mt-3">
+            Update
+        </button>
+
+    {{ form_end(form) }}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}IndicatorValue index{% endblock %}
+
+{% block body %}
+    <h1>IndicatorValue index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Value</th>
+                <th>Time</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for indicator_value in indicator_values %}
+            <tr>
+                <td>{{ indicator_value.id }}</td>
+                <td>{{ indicator_value.value }}</td>
+                <td>{{ indicator_value.time ? indicator_value.time|date('Y-m-d H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_indicator_value_show', {'id': indicator_value.id}) }}">show</a>
+                    <a href="{{ path('app_indicator_value_edit', {'id': indicator_value.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_indicator_value_new') }}">Create new</a>
+{% endblock %}

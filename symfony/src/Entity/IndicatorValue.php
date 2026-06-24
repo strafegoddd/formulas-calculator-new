@@ -19,24 +19,17 @@ class IndicatorValue
 
     #[ORM\ManyToOne(inversedBy: 'indicatorValues')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Entity $entity = null;
+    private ?Subject $subject = null;
 
     #[ORM\Column]
-    private ?float $value = null;
+    private float $value;
 
     #[ORM\Column]
-    private ?\DateTime $time = null;
+    private ?\DateTimeImmutable $time = null;
 
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
     }
 
     public function getIndicator(): ?Indicator
@@ -51,19 +44,19 @@ class IndicatorValue
         return $this;
     }
 
-    public function getEntity(): ?Entity
+    public function getSubject(): ?Subject
     {
-        return $this->entity;
+        return $this->subject;
     }
 
-    public function setEntity(?Entity $entity): static
+    public function setSubject(?Subject $subject): static
     {
-        $this->entity = $entity;
+        $this->subject = $subject;
 
         return $this;
     }
 
-    public function getValue(): ?float
+    public function getValue(): float
     {
         return $this->value;
     }
@@ -75,12 +68,12 @@ class IndicatorValue
         return $this;
     }
 
-    public function getTime(): ?\DateTime
+    public function getTime(): ?\DateTimeImmutable
     {
         return $this->time;
     }
 
-    public function setTime(\DateTime $time): static
+    public function setTime(\DateTimeImmutable $time): static
     {
         $this->time = $time;
 

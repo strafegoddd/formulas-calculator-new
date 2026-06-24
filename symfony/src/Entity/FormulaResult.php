@@ -19,7 +19,7 @@ class FormulaResult
 
     #[ORM\ManyToOne(inversedBy: 'formulaResults')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Entity $entity = null;
+    private ?Subject $subject = null;
 
     #[ORM\Column]
     private ?float $value = null;
@@ -51,14 +51,14 @@ class FormulaResult
         return $this;
     }
 
-    public function getEntity(): ?Entity
+    public function getSubject(): ?Subject
     {
-        return $this->entity;
+        return $this->subject;
     }
 
-    public function setEntity(?Entity $entity): static
+    public function setSubject(?Subject $subject): static
     {
-        $this->entity = $entity;
+        $this->subject = $subject;
 
         return $this;
     }

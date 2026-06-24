@@ -6,6 +6,7 @@ use App\Repository\OrganizationRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: OrganizationRepository::class)]
 class Organization
@@ -15,8 +16,19 @@ class Organization
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $name = null;
+    #[ORM\Column(type: "string", length: 255, nullable: false)]
+
+    #[Assert\NotBlank(
+        message: 'Название не может быть пустым'
+    )]
+
+    #[Assert\Length(
+        min: 2,
+        max: 255,
+        minMessage: 'Должно быть хотя бы {{ limit }} символа',
+        maxMessage: 'Название не может быть длиннее {{ limit }} символов'
+    )]
+    private string $name;
 
     /**
      * @var Collection<int, User>
@@ -41,19 +53,12 @@ class Organization
         return $this->id;
     }
 
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
-
     public function getName(): ?string
     {
         return $this->name;
     }
 
-    public function setName(string $name): static
+    public function setName(string $name): self
     {
         $this->name = $name;
 

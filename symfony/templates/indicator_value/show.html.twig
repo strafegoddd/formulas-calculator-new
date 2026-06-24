@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}IndicatorValue{% endblock %}
+
+{% block body %}
+    <h1>IndicatorValue</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ indicator_value.id }}</td>
+            </tr>
+            <tr>
+                <th>Value</th>
+                <td>{{ indicator_value.value }}</td>
+            </tr>
+            <tr>
+                <th>Time</th>
+                <td>{{ indicator_value.time ? indicator_value.time|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_indicator_value_index') }}">back to list</a>
+
+    <a href="{{ path('app_indicator_value_edit', {'id': indicator_value.id}) }}">edit</a>
+
+    {{ include('indicator_value/_delete_form.html.twig') }}
+{% endblock %}

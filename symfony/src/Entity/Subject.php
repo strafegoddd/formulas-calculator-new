@@ -7,8 +7,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
-#[ORM\Entity(repositoryClass: EntityRepository::class)]
-class Entity
+#[ORM\Entity(repositoryClass: SubjectRepository::class)]
+class Subject
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -16,7 +16,7 @@ class Entity
     private ?int $id = null;
 
     #[ORM\Column(length: 64)]
-    private ?string $name = null;
+    private string $name;
 
     /**
      * @var Collection<int, IndustryEntity>
@@ -48,13 +48,6 @@ class Entity
         return $this->id;
     }
 
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
-
     public function getName(): ?string
     {
         return $this->name;
@@ -79,7 +72,7 @@ class Entity
     {
         if (!$this->industryEntities->contains($industryEntity)) {
             $this->industryEntities->add($industryEntity);
-            $industryEntity->setEntity($this);
+            $industryEntity->setSubject($this);
         }
 
         return $this;
@@ -89,8 +82,8 @@ class Entity
     {
         if ($this->industryEntities->removeElement($industryEntity)) {
             // set the owning side to null (unless already changed)
-            if ($industryEntity->getEntity() === $this) {
-                $industryEntity->setEntity(null);
+            if ($industryEntity->getSubject() === $this) {
+                $industryEntity->setSubject(null);
             }
         }
 
@@ -109,7 +102,7 @@ class Entity
     {
         if (!$this->indicatorValues->contains($indicatorValue)) {
             $this->indicatorValues->add($indicatorValue);
-            $indicatorValue->setEntity($this);
+            $indicatorValue->setSubject($this);
         }
 
         return $this;
@@ -119,8 +112,8 @@ class Entity
     {
         if ($this->indicatorValues->removeElement($indicatorValue)) {
             // set the owning side to null (unless already changed)
-            if ($indicatorValue->getEntity() === $this) {
-                $indicatorValue->setEntity(null);
+            if ($indicatorValue->getSubject() === $this) {
+                $indicatorValue->setSubject(null);
             }
         }
 
@@ -139,7 +132,7 @@ class Entity
     {
         if (!$this->formulaResults->contains($formulaResult)) {
             $this->formulaResults->add($formulaResult);
-            $formulaResult->setEntity($this);
+            $formulaResult->setSubject($this);
         }
 
         return $this;
@@ -149,8 +142,8 @@ class Entity
     {
         if ($this->formulaResults->removeElement($formulaResult)) {
             // set the owning side to null (unless already changed)
-            if ($formulaResult->getEntity() === $this) {
-                $formulaResult->setEntity(null);
+            if ($formulaResult->getSubject() === $this) {
+                $formulaResult->setSubject(null);
             }
         }
 

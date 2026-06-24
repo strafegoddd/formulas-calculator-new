@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New IndicatorValue{% endblock %}
+
+{% block body %}
+    <h1>Create new IndicatorValue</h1>
+
+    {{ include('indicator_value/_form.html.twig') }}
+
+    <a href="{{ path('app_indicator_value_index') }}">back to list</a>
+{% endblock %}

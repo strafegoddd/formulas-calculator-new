@@ -18,13 +18,13 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $FIO = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $post = null;
+    #[ORM\Column(length: 20)]
+    private ?string $role = 'ROLE_USER';
 
-    #[ORM\Column(length: 180)]
+    #[ORM\Column(length: 180, unique: true)]
     private ?string $login = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column]
     private ?string $password = null;
 
     #[ORM\ManyToOne(inversedBy: 'users')]
@@ -51,18 +51,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setFIO(string $FIO): static
     {
         $this->FIO = $FIO;
-
-        return $this;
-    }
-
-    public function getpost(): ?string
-    {
-        return $this->post;
-    }
-
-    public function setpost(string $з�post): static
-    {
-        $this->post = $post;
 
         return $this;
     }
@@ -105,16 +93,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getUserIdentifier(): string
     {
-        return $this->login; // или username/email
+        return $this->login; 
     }
     
     public function getRoles(): array
     {
-        return ['ROLE_USER']; // позже сделаешь динамически
+        return [$this->role];
+    }
+
+    public function setRole(string $role): static
+    {
+        $this->role = $role;
+        return $this;
     }
     
     public function eraseCredentials(): void
     {
-        // можно оставить пустым
     }
 }

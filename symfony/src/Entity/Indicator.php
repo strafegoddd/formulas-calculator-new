@@ -6,6 +6,7 @@ use App\Repository\IndicatorRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: IndicatorRepository::class)]
 class Indicator
@@ -16,10 +17,30 @@ class Indicator
     private ?int $id = null;
 
     #[ORM\Column(length: 64)]
-    private ?string $name = null;
+
+    #[Assert\NotBlank(
+        message: 'Название не может быть пустым'
+    )]
+
+     #[Assert\Length(
+        min: 2,
+        max: 64,
+        minMessage: 'Должно быть хотя бы {{ limit }} символа',
+        maxMessage: 'Название не может быть длиннее {{ limit }} символов'
+    )]
+    private string $name;
 
     #[ORM\Column(length: 12)]
-    private ?string $unit = null;
+
+    #[Assert\NotBlank(
+        message: 'Поле не может быть пустым'
+    )]
+
+    #[Assert\Length(
+        max: 12,
+        maxMessage: 'Название не может быть длиннее {{ limit }} символов'
+    )]
+    private string $unit;
 
     /**
      * @var Collection<int, IndicatorValue>
@@ -44,31 +65,24 @@ class Indicator
         return $this->id;
     }
 
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
-
     public function getName(): ?string
     {
         return $this->name;
     }
 
-    public function setName(string $name): static
+    public function setName(string $name): self
     {
         $this->name = $name;
 
         return $this;
     }
 
-    public function getunit(): ?string
+    public function getUnit(): ?string
     {
         return $this->unit;
     }
 
-    public function setunit(string $unit): static
+    public function setUnit(string $unit): self
     {
         $this->unit = $unit;
 

@@ -19,7 +19,7 @@ class IndustryEntity
 
     #[ORM\ManyToOne(inversedBy: 'industryEntities')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?Entity $entity = null;
+    private ?Subject $subject = null;
 
     #[ORM\Column]
     private ?\DateTime $createdAt = null;
@@ -48,14 +48,14 @@ class IndustryEntity
         return $this;
     }
 
-    public function getEntity(): ?Entity
+    public function getSubject(): ?Subject
     {
-        return $this->entity;
+        return $this->subject;
     }
 
-    public function setEntity(?Entity $entity): static
+    public function setSubject(?Subject $subject): static
     {
-        $this->entity = $entity;
+        $this->subject = $subject;
 
         return $this;
     }

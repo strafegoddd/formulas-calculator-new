@@ -16,10 +16,10 @@ class Formula
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $name = null;
+    private string $name;
 
     #[ORM\Column(length: 64)]
-    private ?string $unit = null;
+    private string $unit;
 
     /**
      * @var Collection<int, FormulaArgument>
@@ -44,31 +44,24 @@ class Formula
         return $this->id;
     }
 
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->name;
     }
 
-    public function setName(string $name): static
+    public function setName(string $name): self
     {
         $this->name = $name;
 
         return $this;
     }
 
-    public function getUnit(): ?string
+    public function getUnit(): string
     {
         return $this->unit;
     }
 
-    public function setUnit(string $unit): static
+    public function setUnit(string $unit): self
     {
         $this->unit = $unit;
 
